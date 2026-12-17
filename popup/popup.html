@@ -1,47 +1,35 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <link href="/shared/shared.css" rel="stylesheet">
-    <link href="popup.css" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lilium Source Notebook</title>
+<link rel="stylesheet" href="popup.css">
+<script type="module" src="popup.js"></script>
 </head>
 <body>
-    <p class="popup-settings"><span class="popup-button-settings"></span></p>
-
-    <main>
-        <header>
-            <h1>Export Tabs URLs</h1>
-            <p class="popup-counter"></p>
-        </header>
-
-        <p class="popup-filter-tabs-container hidden">
-            <input type="text" class="popup-filter-tabs" placeholder="" data-i18n="popupFilterTabsPlaceholder" />
-        </p>
-
-        <div class="popup-textarea-container">
-            <div class="popup-notification"></div>
-            <textarea class="popup-textarea"></textarea>
-        </div>
-
-        <div class="options">
-            <p>
-                <input type="checkbox" id="popup-format" />
-                <label for="popup-format" class="popup-label-format-custom-tab hidden" data-i18n="popupLabelFormatCustomTab"></label>
-                <label for="popup-format" class="popup-label-format-titles" data-i18n="popupLabelFormatTitles"></label>
-            </p>
-
-            <p class="hidden">
-                <input type="checkbox" id="popup-limit-window" />
-                <label for="popup-limit-window" data-i18n="popupLimitWindow"></label>
-            </p>
-        </div>
-    </main>
-
-    <footer>
-        <span class="popup-button-copy" data-i18n="popupButtonCopy"></span>
-        <span class="popup-button-export" data-i18n="popupButtonExport"></span>
-    </footer>
-
-    <script type="module" src="popup.js"></script>
+<header>
+<img src="../img/icon.svg" width="36" height="36" alt="">
+<div><h1>Source Notebook</h1><p>Lilium Labs · Local research capture</p></div>
+</header>
+<main>
+  <label class="field">Find tabs in this window
+    <input id="filter" type="search" placeholder="Title or address" disabled>
+  </label>
+  <div class="toolbar">
+    <button id="select" type="button" disabled>Select visible</button>
+    <button id="clear" type="button" disabled>Clear selection</button>
+    <output id="count">0 selected</output>
+  </div>
+  <ul id="sources" aria-label="Sources" tabindex="0"></ul>
+  <p id="empty" hidden>No matching web tabs in this window.</p>
+  <label class="privacy"><input id="strip" type="checkbox" checked> Remove query strings and fragments from exported URLs</label>
+  <label class="field">Export format
+    <select id="format"><option value="md">Markdown</option><option value="json">JSON</option></select>
+  </label>
+  <details id="preview-box"><summary>Preview exact export</summary><pre id="preview">Select a source to preview your export.</pre></details>
+  <button id="save" type="button" disabled>Save notebook</button>
+  <p id="status" role="status">Notes stay in this popup until you save a file. Closing it discards them.</p>
+</main>
 </body>
 </html>

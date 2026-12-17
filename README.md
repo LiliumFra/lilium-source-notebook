@@ -1,38 +1,24 @@
-# Export Tabs URLs
+# Lilium Source Notebook
 
-[Export Tabs URLs](https://addons.mozilla.org/firefox/addon/export-tabs-urls-and-titles/) (ETU) is a Firefox extension that lists the URLs of all open tabs and lets you copy the list to your clipboard or export it as a timestamped file.
+Capture the useful sources from a Firefox window, not a dump of every open tab. Pick individual web tabs, add a note that explains why each matters, inspect the exact output, then save a dated Markdown or JSON notebook.
 
-This add-on has reached a point where I consider it feature-complete. I'll continue to fix bugs, and contributions are always appreciated, but there's no guarantee that feature requests, suggestions, or PRs will be acted upon. New features may come if inspiration strikes.
+## Use
 
-For context on the deliberate lack of Chrome(ium) support, please [see my comment there](https://github.com/alct/export-tabs-urls/issues/14#issuecomment-498904695).
+1. Open the toolbar popup. It lists HTTP(S) tabs from the current window without preselecting any.
+2. Filter by title or address to find a source. **Select visible** only selects the displayed results; changing the filter doesn't clear prior selections or notes.
+3. Check each source you want. Add a note, choose a format, and open **Preview exact export** before saving.
+4. Save before closing the popup. No draft is retained.
 
-## Redistribution
+## Privacy
 
-If you redistribute a modified version of this add-on, please use a different name and icon to avoid confusion with the original project.
+The sole requested permission is access to browser tabs, for reading the title and URL of the tabs in the current window. Private windows are excluded. There are no host permissions, background scripts, analytics, servers, remote assets, or persistent settings. Files are generated locally. Usernames and passwords in URLs are always removed, and query strings and fragments are removed by default. Titles, notes and paths may still contain sensitive information; inspect the preview before sharing a file.
 
-This is a request, not a license restriction.
+## Development and Mozilla review
 
-## Features
+Firefox desktop 140 or later. No build dependencies, generated JavaScript, minification or remote modules. Run `node --test tests/*.test.mjs` from this directory. To load the extension temporarily, open Firefox's `about:debugging`, choose **This Firefox → Load Temporary Add-on**, and select `manifest.json`. To test, open two different web pages in the same window, add a note to one, filter out the selected page and verify it remains in the export. Switch between Markdown and JSON and confirm both downloaded files match their previews. The upload ZIP contains identical human-readable runtime files and the license. Its root is `manifest.json`.
 
-- **Include titles**: ETU provides a default format which displays titles along tabs URLs ;
-- **Custom format**: optionally, custom patterns can be defined instead of the default "include titles" one (e.g. markdown) ;
-- **Filter tabs**: ETU provides a RegExp-enabled tabs filter ;
-- **Group tabs**: optionally, exported tabs can be organized into sections grouped by window, by tab group, or by both;
-- **Limit to current window**: optionally, the list can be limited to the current window ;
-- **List non-HTTP(s) URLs** : optionally, ETU can list each and every tab, including cases where the URL scheme isn't HTTP(s)
+## Origin and license
 
-## Permissions
+Independent fork of **[Export Tabs URLs](https://github.com/alct/export-tabs-urls)** by alct and contributors, based on `f8979d5383ff4d8ad99065ead5d79e9af1d913ba`. Keeps the upstream project history and its local Blob-download approach; replaces the bulk exporter with an explicit per-source selection, inline notes and a preview-first workflow. There is no affiliation with the original project.
 
-- **Access browser tabs** : required to list the tabs ;
-- **Access browser tab groups** : required to read tab group metadata and for the grouping feature ;
-- **Storage** : required to store settings.
-
-## Screenshots
-
-![screenshot-1](https://imgs.be/5cadf463-2668.png)
-![screenshot-2](https://imgs.be/5cadf439-1411.png)
-![screenshot-3](https://imgs.be/5cadf44d-1457.png)
-
-## License
-
-[GPLv3](LICENSE)
+Redistributed under [GNU GPL version 3](LICENSE). Fork adaptation by Lilium Labs.

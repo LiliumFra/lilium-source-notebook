@@ -1,221 +1,26 @@
-body {
-    position: relative;
-}
-.beta {
-    background: repeating-linear-gradient(-45deg, #000, #000 10px, #ffcc00 10px, #ffcc00 20px) no-repeat;
-    background-size: 100% 5px;
-    margin-top: 5px;
-}
-.popup-button-settings,
-footer span {
-    cursor: pointer;
-}
-p {
-    margin: 0;
-}
-main {
-    padding: 1rem;
-}
-main > * + *,
-main > p + p {
-    margin-top: 1rem;
-}
-header {
-    align-content: center;
-    align-items: center;
-    display: flex;
-    font-size: 1.5rem;
-    justify-content: flex-start;
-}
-header h1 {
-    flex: 0 1 auto;
-    margin: 0;
-    padding-right: 1rem;
-}
-.popup-counter {
-    color: #949494;
-    flex: 2 1 auto;
-    margin-right: 1rem;
-    text-align: right;
-    z-index: 800;
-}
-.popup-settings {
-    background: #f0f0f0;
-    line-height: 1;
-    overflow: hidden;
-    padding: 4px 4px 8px 8px;
-    position: absolute;
-    right: 0;
-    top: 0;
-    transition: background-color 0s .2s;
-    z-index: 300;
-}
-.popup-settings::before {
-    height: 100px;
-    width: 100px;
-    background: #fff;
-    box-shadow: 0px -9px 4px -8px rgba(0,0,0,0.31);
-    content: ' ';
-    display: block;
-    pointer-events: none;
-    position: absolute;
-    bottom: -68px;
-    left: -68px;
-    transform: rotate(45deg);
-    z-index: 500;
-}
-.popup-settings:hover .popup-button-settings {
-    transform: rotate(60deg);
-    opacity: .499;
-}
-.popup-settings:hover .popup-button-settings:hover {
-    opacity: 1;
-}
-.popup-button-settings {
-    background-size: 30px 30px;
-    background: url('../img/settings.svg') no-repeat center center;
-    border: none;
-    display: inline-block;
-    height: 20px;
-    width: 20px;
-    opacity: .459;
-    transition: transform .2s .2s;
-}
-
-.popup-filter-tabs {
-    background: url('../img/filter.svg') no-repeat .5rem center;
-    background-size: 1.1rem 1.1rem;
-    border: 1px solid #ccc;
-    border-bottom: none;
-    padding: .5rem .5rem .5rem 2.1rem;
-    width: 100%;
-}
-.popup-filter-tabs:focus,
-.popup-textarea {
-    outline: none;
-}
-
-:not(.hidden) + .popup-textarea-container {
-    margin-top: -1px;
-}
-:not(.hidden) + .popup-textarea-container::before {
-    position: absolute;
-    display: block;
-    content: '';
-    background: #ccc;
-    height: 1px;
-    width: calc(100% - 1rem);
-    margin-left: .5rem;
-    z-index: 900;
-}
-/*
-    Originally added to fix a scrollbar rendering inconsistency on Windows.
-    Now causing a misaligned separator between the filter field and results on Linux (GNOME).
-    Disabled until it can be re-tested on Windows.
-
-:not(.hidden) + .popup-textarea-container.has-scrollbar::before {
-    width: calc(100% - 1rem);
-}
-*/
-.popup-textarea-container {
-    position: relative;
-    overflow: hidden;
-}
-.popup-notification {
-    position: absolute;
-    left: 0;
-    top: 0;
-    z-index: 950;
-    width: 100%;
-    height: 100%;
-    padding: 1rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: .85rem;
-    color: #155724;
-    text-align: center;
-    background: #d4edda;
-    border: 1px solid #c3e6cb;
-    transform: translateY(-100%);
-    transition: transform .3s ease;
-}
-.popup-notification.visible {
-    transform: translateY(0);
-}
-.popup-notification.error {
-    color: #721c24;
-    background: #f8d7da;
-    border-color: #f5c6cb;
-}
-.hidden + .popup-textarea-container .popup-textarea {
-    margin-top: 0;
-    padding-top: .5rem;
-    border-top-width: 1px;
-}
-.popup-textarea {
-    line-height: 1.4;
-    max-height: 28rem;
-    min-height: 20rem;
-    overflow-x: hidden;
-    padding: .75rem .5rem .5rem .5rem;
-    resize: vertical;
-    white-space: pre;
-    width: 100%;
-    border: 1px solid #ccc;
-    border-top-width: 0;
-    z-index: 800;
-}
-
-.options {
-    display: flex;
-}
-.options p {
-    margin: 0;
-}
-.options p:nth-child(2) {
-    flex: 2 1 auto;
-    margin-left: 1.5rem;
-    text-align: right;
-}
-
-footer {
-    border-top: 1px solid #ccc;
-    display: flex;
-}
-footer span {
-    background: #f0f0f0;
-    flex: 1 1 auto;
-    padding: .5rem 1.5rem;
-    text-align: center;
-}
-footer span:hover {
-    background: #e2e2e2;
-}
-footer span:focus,
-footer span:active {
-    background: #d8d8d8;
-}
-footer span.disabled,
-footer span.disabled::before {
-    background-color: #f0f0f0;
-    color: #999;
-    opacity: .5;
-}
-.popup-button-export {
-    border-left: 1px solid #ccc;
-}
-.popup-button-copy::before,
-.popup-button-export::before {
-    content: '';
-    display: inline-block;
-    height: 16px;
-    width: 22px;
-    vertical-align: -.1rem;
-}
-.popup-button-copy::before {
-    background: url('../img/copy-to-clipboard.svg') no-repeat;
-}
-.popup-button-export::before {
-    background: url('../img/export-as-file.svg') no-repeat;
-}
+:root{color-scheme:light dark;font:14px system-ui;--paper:#f3faf2;--panel:#fff;--ink:#163e39;--sub:#3d5954;--line:#bed3c8;--accent:#205f50;--button:#fff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{width:390px;max-width:100vw;margin:0;background:var(--paper);color:var(--ink)}
+header{display:flex;align-items:center;gap:10px;padding:13px 15px;background:var(--panel);border-bottom:1px solid var(--line)}
+h1{font-size:19px;margin:0}
+p{margin:3px 0;color:var(--sub)}
+main{padding:12px 15px}
+label.field{display:grid;gap:4px;margin:9px 0}
+input,textarea,select,button{font:inherit;accent-color:var(--accent)}
+input[type=search],textarea,select,button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:6px}
+textarea{resize:vertical}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.toolbar{display:flex;align-items:center;gap:6px}
+output{margin-left:auto;font-variant-numeric:tabular-nums}
+ul{max-height:220px;overflow:auto;list-style:none;padding:0 3px;margin:8px 0}
+li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px;margin:5px 0}
+.source,.privacy{display:flex;align-items:flex-start;gap:5px}
+.title{font-weight:600;overflow-wrap:anywhere}
+.address{overflow-wrap:anywhere;margin-left:24px;font-size:12px}
+summary{cursor:pointer}
+pre{font:12px ui-monospace,monospace;max-height:110px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#save{margin-top:9px;width:100%;background:var(--accent);color:var(--button);border-color:transparent;font-weight:700}
+button:disabled{opacity:.55}
+#status{font-size:12px;margin-top:7px}
+@media(prefers-color-scheme:dark){:root{--paper:#172723;--panel:#1e302b;--ink:#eaf4ea;--sub:#cedfd6;--line:#516e63;--accent:#90d8c1;--button:#142d25}}
